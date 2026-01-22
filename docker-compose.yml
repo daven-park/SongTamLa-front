@@ -1,0 +1,14 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: dev.dockerfile
+    ports:
+      - 5173:5173
+    environment:
+      - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+      - VITE_USE_MOCK=${VITE_USE_MOCK}
+    volumes:
+      - .:/app
+      - /app/node_modules
+    working_dir: /app
